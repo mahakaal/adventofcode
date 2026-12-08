@@ -45,10 +45,10 @@ fn char_at(seed: &[char], mut p: u64) -> char {
     let len = seed.len() as u64;
 
     while p >= len {
-        let q = p - len;
-        let i = (1 + (8 * q + 1).isqrt()) / 2;
-        let k = q - i * (i - 1) / 2;
-        p = 2 * i - 2 - k;
+        let q = p - len; // removes the seed
+        let i = (1 + (8 * q + 1).isqrt()) / 2; // where does each block start
+        let k = q - i * (i - 1) / 2; // which block is q in, you want the biggest i with i(i-1)/2 ≤ q. solve it as a quadratic equation and round down
+        p = 2 * i - 2 - k; // jump back
     }
 
     seed[p as usize]
