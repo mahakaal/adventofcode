@@ -69,8 +69,11 @@ fn solve(content: &str) -> HashMap<String, Equation> {
             }
         }
 
-        let Some((pivot, p)) = eq.coeffs.iter().next().map(|(n, c)| (n.clone(), *c)) else {
-            continue; // equazione ridondante
+        let Some((pivot, p)) = eq.coeffs
+            .iter()
+            .next()
+            .map(|(n, c)| (n.clone(), *c)) else {
+            continue;
         };
         for c in eq.coeffs.values_mut() {
             *c /= p;
@@ -90,7 +93,7 @@ fn solve(content: &str) -> HashMap<String, Equation> {
 fn position(name: &str, solved: &HashMap<String, Equation>) -> Option<(i64, i64)> {
     let eq = solved.get(name)?;
     if eq.coeffs.len() != 1 {
-        return None; // dipende ancora da altre incognite
+        return None;
     }
     Some((eq.rhs.0.round() as i64, eq.rhs.1.round() as i64))
 }
